@@ -1,0 +1,631 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manasa ❤️ Deepu | Forever Friendship</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#090711;color:white;
+ font-family:Georgia,serif;
+ overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(circle at 15% 20%,#49205d,transparent 40%),
+ radial-gradient(circle at 85% 75%,#30204b,transparent 40%),
+ linear-gradient(135deg,#080610,#160d24,#090711);
+}
+body:after{
+ content:"";position:fixed;inset:0;z-index:-1;
+ background:radial-gradient(ellipse at center,transparent 30%,#05040b 100%);
+ pointer-events:none;
+}
+section{padding:85px 18px;text-align:center}
+h1,h2,h3{color:#f2d493}
+h2{font-size:clamp(28px,5vw,43px);margin-bottom:22px}
+p{line-height:1.9;color:#e5d9eb}
+.gold{color:#f0ce88}
+.small-title{
+ letter-spacing:4px;color:#d9b675;
+ font-size:12px;margin-bottom:20px;
+}
+button{
+ background:linear-gradient(135deg,#f6dfa4,#b17b39);
+ border:none;border-radius:30px;padding:14px 27px;
+ color:#24162a;font-size:15px;font-weight:bold;
+ cursor:pointer;margin:10px;transition:.3s;
+}
+button:hover{transform:scale(1.05);box-shadow:0 0 20px #e3bc70}
+.hero{
+ min-height:100vh;display:flex;align-items:center;
+ justify-content:center;flex-direction:column;
+ padding:25px;text-align:center;
+}
+.hero h1{
+ font-size:clamp(45px,10vw,85px);line-height:1.2;
+ text-shadow:0 0 25px #d9a64e;
+ animation:glow 3s infinite alternate;
+}
+@keyframes glow{
+ from{text-shadow:0 0 10px #b98b4a}
+ to{text-shadow:0 0 45px #ffdf9b}
+}
+.hero p{font-size:18px;margin:15px}
+.hero .subtitle{font-size:15px;color:#e9c985;letter-spacing:3px}
+.card{
+ max-width:760px;margin:25px auto;padding:30px;
+ background:linear-gradient(135deg,#ffffff0c,#ffffff04);
+ border:1px solid #a8875266;border-radius:20px;
+ box-shadow:0 10px 35px #0006;
+}
+.slideshow{
+ width:min(90vw,680px);height:420px;
+ margin:30px auto;position:relative;
+ border:2px solid #cba45d;border-radius:18px;
+ overflow:hidden;box-shadow:0 0 35px #9a713a66;
+ background:#171021;
+}
+.slide{
+ position:absolute;inset:0;width:100%;height:100%;
+ object-fit:cover;opacity:0;
+ transition:opacity 1.4s ease,transform 5s ease;
+ transform:scale(1.08);
+}
+.slide.active{opacity:1;transform:scale(1)}
+.caption{font-size:18px;margin:20px;color:#f3d99e}
+.gallery{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+ gap:18px;max-width:1000px;margin:35px auto;
+}
+.gallery img{
+ width:100%;height:230px;object-fit:cover;
+ border:2px solid #bd995b;border-radius:15px;
+ box-shadow:0 0 20px #a8794140;transition:.5s;
+}
+.gallery img:hover{transform:scale(1.04) rotate(-2deg)}
+.timeline{max-width:650px;margin:35px auto;text-align:left}
+.year{
+ border-left:2px solid #d4ae67;
+ padding:10px 25px 35px;margin-left:20px;position:relative;
+}
+.year:before{
+ content:"";width:13px;height:13px;background:#f3d28c;
+ border-radius:50%;position:absolute;left:-8px;top:15px;
+ box-shadow:0 0 15px #f3d28c;
+}
+.year h3{margin-bottom:10px}
+#quizArea,#resultArea{display:none}
+#progress{
+ height:8px;background:#35263e;border-radius:10px;
+ overflow:hidden;margin:20px 0;
+}
+#progressBar{height:100%;width:0;background:#e7c47d;transition:.3s}
+.question{font-size:21px;margin:25px 0}
+.answers{display:grid;gap:12px;margin:20px auto}
+.answer{
+ background:#251932;color:white;border:1px solid #9d7c4e;
+ border-radius:12px;padding:14px;cursor:pointer;
+ text-align:left;font-size:16px;width:100%;margin:0;
+}
+.answer:hover{background:#493051}
+.answer.selected{background:#75512f;border-color:#ffe1a0}
+.score{
+ font-size:65px;color:#f5d78e;margin:20px;
+ text-shadow:0 0 20px #c28b3d;
+}
+.secret{
+ display:none;padding:25px;margin:15px auto;
+ max-width:700px;border:1px solid #c6a15c;
+ border-radius:15px;background:#ffffff0a;
+ animation:appear 1s ease;
+}
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.letter{
+ text-align:left;line-height:2.1;font-size:16px;
+ white-space:pre-line;
+}
+.letter strong{color:#f3d28c}
+.signature{
+ text-align:center;color:#f5d58c;
+ font-size:23px;margin-top:25px;
+}
+footer{padding:35px;text-align:center;color:#c7b1d1}
+.particle{
+ position:fixed;pointer-events:none;color:#f2d28b;
+ z-index:-1;animation:fall linear infinite;
+}
+@keyframes fall{
+ from{transform:translateY(-10vh) rotate(0deg);opacity:0}
+ 10%{opacity:1}
+ to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+@media(max-width:600px){
+ .slideshow{height:300px}
+ section{padding:65px 15px}
+ .card{padding:20px}
+ .gallery{grid-template-columns:repeat(2,1fr)}
+ .gallery img{height:170px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING PAGE -->
+
+<div class="hero">
+ <p class="small-title">A SPECIAL BOND OF TWO HEARTS</p>
+ <h1>Manasa<br>& Deepu ❤️</h1>
+ <p class="subtitle">5 YEARS OF FRIENDSHIP</p>
+ <p>Two Names, One Beautiful Friendship.<br>
+ Countless Memories, Endless Love.</p>
+ <p class="gold">Some friends become family forever. 🫂</p>
+ <button onclick="goTo('memories')">Open Our Memories ✨</button>
+</div>
+
+<!-- CINEMATIC SLIDESHOW -->
+
+<section id="memories">
+ <p class="small-title">OUR BEAUTIFUL JOURNEY</p>
+ <h2>Every Picture Has A Story ❤️</h2>
+ <p>Every smile, every laugh, every silly moment...</p>
+
+ <div class="slideshow">
+  <img class="slide active" src="photo(1).jpg" alt="Memory 1">
+  <img class="slide" src="photo(2).jpg" alt="Memory 2">
+  <img class="slide" src="photo(3).jpg" alt="Memory 3">
+  <img class="slide" src="photo(4).jpg" alt="Memory 4">
+  <img class="slide" src="photo(5).jpg" alt="Memory 5">
+  <img class="slide" src="photo(6).jpg" alt="Memory 6">
+  <img class="slide" src="photo(7).jpg" alt="Memory 7">
+  <img class="slide" src="photo(8).jpg" alt="Memory 8">
+  <img class="slide" src="photo(9).jpg" alt="Memory 9">
+  <img class="slide" src="photo(10).jpg" alt="Memory 10">
+ </div>
+
+ <div class="caption" id="caption">
+  A friendship written in a thousand little moments ❤️
+ </div>
+
+ <div class="gallery">
+  <img src="photo(1).jpg" alt="Memory 1">
+  <img src="photo(2).jpg" alt="Memory 2">
+  <img src="photo(3).jpg" alt="Memory 3">
+  <img src="photo(4).jpg" alt="Memory 4">
+  <img src="photo(5).jpg" alt="Memory 5">
+  <img src="photo(6).jpg" alt="Memory 6">
+  <img src="photo(7).jpg" alt="Memory 7">
+  <img src="photo(8).jpg" alt="Memory 8">
+  <img src="photo(9).jpg" alt="Memory 9">
+  <img src="photo(10).jpg" alt="Memory 10">
+ </div>
+</section>
+
+<!-- FIVE YEARS TIMELINE -->
+
+<section>
+ <p class="small-title">FIVE YEARS, ONE BOND</p>
+ <h2>Our Friendship Timeline</h2>
+
+ <div class="timeline">
+  <div class="year">
+   <h3>Year 1 ✨</h3>
+   <p>It all started with a simple hello. We never knew it would become something this special.</p>
+  </div>
+  <div class="year">
+   <h3>Year 2 💕</h3>
+   <p>More conversations, more laughter and memories we will never forget.</p>
+  </div>
+  <div class="year">
+   <h3>Year 3 🌸</h3>
+   <p>We learned to understand each other without saying everything.</p>
+  </div>
+  <div class="year">
+   <h3>Year 4 🫂</h3>
+   <p>Through every mood, every problem and every little adventure, we stayed together.</p>
+  </div>
+  <div class="year">
+   <h3>Year 5 ❤️</h3>
+   <p>Five years later, still making memories and choosing this friendship.</p>
+  </div>
+ </div>
+</section>
+
+<!-- FRIENDSHIP QUIZ -->
+
+<section id="quiz">
+ <p class="small-title">A LITTLE GAME FOR US</p>
+ <h2>How Well Do Manasa & Deepu Know Each Other? 💗</h2>
+ <p>Let's test five years of memories, friendship and understanding!</p>
+
+ <div class="card" id="quizIntro">
+  <h3>Our Friendship Challenge 🏆</h3>
+  <br>
+  <p>10 Questions • 10 Marks Each • 100 Marks Total</p>
+  <p class="gold">Answer together and discover your friendship score.</p>
+  <br>
+  <button onclick="startQuiz()">Start Friendship Quiz 💖</button>
+ </div>
+
+ <div class="card" id="quizArea">
+  <div id="progress"><div id="progressBar"></div></div>
+  <p id="questionNumber" class="gold"></p>
+  <div class="question" id="question"></div>
+  <div class="answers" id="answers"></div>
+  <button id="nextButton" onclick="nextQuestion()" disabled>
+   Next Question →
+  </button>
+ </div>
+
+ <div class="card" id="resultArea">
+  <p class="small-title">YOUR OVERALL FRIENDSHIP RESULT</p>
+  <div class="score" id="score">0/100</div>
+  <h2 id="rating"></h2>
+  <p id="resultMessage"></p>
+  <br>
+  <p class="gold" id="resultTelugu"></p>
+  <button onclick="restartQuiz()">Play Again ❤️</button>
+ </div>
+</section>
+
+<!-- SECRET MESSAGES -->
+
+<section>
+ <p class="small-title">LITTLE SURPRISES</p>
+ <h2>Secret Friendship Messages 💌</h2>
+ <p>Click each gift to reveal a little message.</p>
+
+ <div class="card">
+  <button onclick="reveal(1)">Gift 1 🎁</button>
+  <div class="secret" id="secret1">
+   Manasa & Deepu, you are not just friends.
+   You are two beautiful parts of one unforgettable story. ❤️
+  </div>
+
+  <button onclick="reveal(2)">Gift 2 🎁</button>
+  <div class="secret" id="secret2">
+   Five years of friendship, and still so many memories waiting to be made. 🫂
+  </div>
+
+  <button onclick="reveal(3)">Gift 3 🎁</button>
+  <div class="secret" id="secret3">
+   No matter how life changes, I hope your bond always stays the same. 💕
+  </div>
+
+  <button onclick="reveal(4)">Gift 4 🎁</button>
+  <div class="secret" id="secret4">
+   A true friend is not someone who is always perfect.
+   A true friend is someone who stays even when things are imperfect. ❤️
+  </div>
+ </div>
+</section>
+
+<!-- MANASA'S EMOTIONAL LETTER TO DEEPU -->
+
+<section id="letter">
+ <p class="small-title">A LETTER FROM THE HEART</p>
+ <h2>Something From Manasa's Heart 💌</h2>
+ <p>A little letter for the person who made five years special.</p>
+
+ <button onclick="openLetter()">Open Your Special Letter ❤️</button>
+
+ <div class="secret" id="friendLetter">
+  <h2>Dear Deepu, ❤️</h2>
+
+  <div class="letter">
+నిన్ను నా జీవితంలోకి పంపించినందుకు దేవుడికి ఎప్పుడూ థాంక్స్ చెప్పుకుంటాను. ఎందుకంటే నువ్వు నాకు కేవలం ఒక friend మాత్రమే కాదు… నా జీవితంలో నాకు దొరికిన ఒక అందమైన బహుమతి.
+
+మన పరిచయం మొదలైన రోజు నుంచి ఈ ఐదు సంవత్సరాల ప్రయాణం వరకు ఎన్నో జ్ఞాపకాలు ఉన్నాయి. కలిసి నవ్వుకున్న రోజులు, చిన్న చిన్న గొడవలు, అల్లరి, ఒకరినొకరు ఆటపట్టించుకోవడం… ఇవన్నీ నాకు చాలా ప్రత్యేకం.
+
+కొన్నిసార్లు నేను చెప్పకపోవచ్చు, కానీ నువ్వు నాకు ఎంత ముఖ్యమో మాటల్లో చెప్పలేను. నేను సంతోషంగా ఉన్నప్పుడు నాతో నవ్వే వ్యక్తిగా, బాధగా ఉన్నప్పుడు నా పక్కన ఉండే వ్యక్తిగా నువ్వు ఎప్పుడూ నా మనసులో ప్రత్యేకమైన స్థానంలో ఉంటావు.
+
+మన మధ్య ఎప్పుడైనా గొడవలు వచ్చినా, మాటలు తగ్గినా, మనసులు దూరం కాకూడదని కోరుకుంటున్నాను. ఎందుకంటే కొన్ని బంధాలు రోజూ మాట్లాడుకుంటేనే ఉండేవి కావు. ఎంత దూరంలో ఉన్నా మనసులో ఒక ప్రత్యేకమైన స్థానం కలిగి ఉంటాయి.
+
+Deepu, నాకు నీతో ఇంకా ఎన్నో జ్ఞాపకాలు సృష్టించుకోవాలని ఉంది. ఇంకా ఎన్నో సార్లు నవ్వుకోవాలి, ఎన్నో విషయాలు పంచుకోవాలి, జీవితంలో ఎన్ని మార్పులు వచ్చినా మన friendship మాత్రం మారకూడదు.
+
+నువ్వు నా జీవితంలోకి వచ్చినందుకు Thank you. నా జీవితంలోని ఈ ఐదు సంవత్సరాలను ఇంత అందంగా మార్చినందుకు Thank you.
+
+<strong>I may not say it every day, but you will always be one of the most special people in my life.</strong>
+
+ఒక చిన్న కోరిక…
+
+మన friendshipకి ఎప్పుడూ expiry date ఉండకూడదు. ఈరోజు ఉన్నట్టే జీవితాంతం ఒకరికొకరం తోడుగా ఉండాలి.
+
+<strong>Five years are not just years for me, Deepu. They are memories that I will carry in my heart forever. ❤️</strong>
+  </div>
+
+  <div class="signature">
+   With lots of love,<br>
+   Your Manasa ❤️
+  </div>
+ </div>
+</section>
+
+<!-- FINAL SURPRISE -->
+
+<section>
+ <p class="small-title">ONE LAST SURPRISE</p>
+ <h2>Our Friendship Is A Beautiful Story ❤️</h2>
+
+ <p>
+  మనం కలిసి నవ్వుకున్న క్షణాలు,<br>
+  చిన్న చిన్న గొడవలు, అల్లరి జ్ఞాపకాలు...<br>
+  ఇవన్నీ మన జీవితంలో ఎప్పటికీ ప్రత్యేకమే.<br><br>
+  Five years are just the beginning.<br>
+  Here's to forever friendship! 🫂
+ </p>
+
+ <button onclick="showFinal()">Open Your Final Surprise ✨</button>
+
+ <div class="secret" id="finalMessage">
+  <h2>MANASA & DEEPU</h2>
+  <div class="score">∞ ❤️</div>
+  <h2>BEST FRIENDS FOREVER!</h2>
+  <p>
+   Some bonds don't need a reason.<br>
+   Some people don't need a perfect day.<br>
+   They just make every day special.<br><br>
+   Five years down, forever to go.<br>
+   With love, Manasa ❤️
+  </p>
+ </div>
+</section>
+
+<footer>
+ Made with love for Manasa & Deepu ❤️<br>
+ 5 Years of Friendship | Forever Besties 🫂
+</footer>
+
+<script>
+
+/* SCROLL */
+function goTo(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+/* CINEMATIC SLIDESHOW */
+const slides=document.querySelectorAll(".slide");
+
+const captions=[
+"A friendship written in a thousand little moments ❤️",
+"Every laugh became a beautiful memory.",
+"Some moments are too special to forget.",
+"Together is our favourite place.",
+"Five years, countless smiles.",
+"Friends who feel like family.",
+"Every picture holds a little story.",
+"Through everything, we stayed together.",
+"More memories, more laughter, more us.",
+"Our story is still being written. ❤️"
+];
+
+let current=0;
+
+setInterval(()=>{
+ slides[current].classList.remove("active");
+ current=(current+1)%slides.length;
+ slides[current].classList.add("active");
+ document.getElementById("caption").textContent=captions[current];
+},3500);
+
+/* FRIENDSHIP QUIZ */
+
+/*
+Change the correct values according to your real answers.
+0 = First option
+1 = Second option
+2 = Third option
+3 = Fourth option
+*/
+
+const questions=[
+ {
+  q:"What is Manasa's favourite colour?",
+  a:["Black","Pink","Blue","White"],
+  correct:0
+ },
+ {
+  q:"What is Deepu's favourite food?",
+  a:["Pizza","Biryani","Ice Cream","Dosa"],
+  correct:1
+ },
+ {
+  q:"What makes your friend angry quickly?",
+  a:["Ignoring","Lies","Late replies","All of these"],
+  correct:3
+ },
+ {
+  q:"What is your favourite type of movie?",
+  a:["Comedy","Romance","Horror","Action"],
+  correct:0
+ },
+ {
+  q:"What does your friend usually do when sad?",
+  a:["Stay silent","Listen to music","Talk to you","Sleep"],
+  correct:2
+ },
+ {
+  q:"What is your biggest shared dream?",
+  a:["Travel together","Be successful","Stay together","All of these"],
+  correct:3
+ },
+ {
+  q:"Who usually starts your conversations?",
+  a:["Manasa","Deepu","Both","It depends"],
+  correct:2
+ },
+ {
+  q:"What is your favourite friendship memory?",
+  a:["First meeting","Funny moments","Trips together","All of these"],
+  correct:3
+ },
+ {
+  q:"What do you value most in friendship?",
+  a:["Trust","Honesty","Time","All of these"],
+  correct:3
+ },
+ {
+  q:"How long have you been friends?",
+  a:["1 year","2 years","3 years","5 years"],
+  correct:3
+ }
+];
+
+let index=0;
+let selected=[];
+let score=0;
+
+function startQuiz(){
+ index=0;
+ selected=[];
+ score=0;
+
+ document.getElementById("quizIntro").style.display="none";
+ document.getElementById("resultArea").style.display="none";
+ document.getElementById("quizArea").style.display="block";
+
+ showQuestion();
+ document.getElementById("quizArea").scrollIntoView({behavior:"smooth"});
+}
+
+function showQuestion(){
+ const q=questions[index];
+
+ document.getElementById("questionNumber").textContent=
+ "QUESTION "+(index+1)+" OF 10";
+
+ document.getElementById("question").textContent=q.q;
+
+ document.getElementById("progressBar").style.width=
+ (index*10)+"%";
+
+ document.getElementById("nextButton").disabled=true;
+ document.getElementById("nextButton").textContent=
+ index===9?"See Our Overall Result ❤️":"Next Question →";
+
+ const area=document.getElementById("answers");
+ area.innerHTML="";
+
+ q.a.forEach((answer,i)=>{
+  const btn=document.createElement("button");
+  btn.className="answer";
+  btn.textContent=answer;
+
+  btn.onclick=()=>{
+   selected[index]=i;
+
+   area.querySelectorAll("button").forEach(b=>{
+    b.classList.remove("selected");
+   });
+
+   btn.classList.add("selected");
+   document.getElementById("nextButton").disabled=false;
+  };
+
+  area.appendChild(btn);
+ });
+}
+
+function nextQuestion(){
+ if(selected[index]===undefined)return;
+
+ index++;
+
+ if(index<questions.length){
+  showQuestion();
+ }else{
+  finishQuiz();
+ }
+}
+
+function finishQuiz(){
+ score=0;
+
+ questions.forEach((q,i)=>{
+  if(selected[i]===q.correct){
+   score+=10;
+  }
+ });
+
+ document.getElementById("quizArea").style.display="none";
+ document.getElementById("resultArea").style.display="block";
+ document.getElementById("score").textContent=score+"/100";
+
+ let rating,message;
+
+ if(score>=90){
+  rating="Soulmate Besties! 💖";
+  message="Amazing! Manasa & Deepu, you understand each other beautifully!";
+ }else if(score>=75){
+  rating="Unbreakable Friendship! 🫂";
+  message="Your bond is strong, beautiful and full of wonderful memories!";
+ }else if(score>=50){
+  rating="Beautiful Bond! 💕";
+  message="There is so much more to discover about each other!";
+ }else if(score>=25){
+  rating="Friendship in Progress! 🌸";
+  message="Keep talking, laughing and learning about each other!";
+ }else{
+  rating="More Memories Needed! 😊";
+  message="Your friendship story has many more chapters to come!";
+ }
+
+ document.getElementById("rating").textContent=rating;
+ document.getElementById("resultMessage").textContent=message;
+ document.getElementById("resultTelugu").textContent=
+ "Manasa & Deepu, మీ స్నేహం ఎప్పటికీ ఇలాగే ఉండాలి! ❤️";
+
+ document.getElementById("progressBar").style.width="100%";
+ document.getElementById("resultArea").scrollIntoView({behavior:"smooth"});
+}
+
+function restartQuiz(){
+ document.getElementById("resultArea").style.display="none";
+ document.getElementById("quizIntro").style.display="block";
+ document.getElementById("quizIntro").scrollIntoView({behavior:"smooth"});
+}
+
+/* SECRET MESSAGES */
+function reveal(n){
+ const el=document.getElementById("secret"+n);
+ el.style.display=el.style.display==="block"?"none":"block";
+}
+
+/* EMOTIONAL LETTER */
+function openLetter(){
+ const el=document.getElementById("friendLetter");
+ el.style.display="block";
+ el.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* FINAL SURPRISE */
+function showFinal(){
+ const el=document.getElementById("finalMessage");
+ el.style.display="block";
+ el.scrollIntoView({behavior:"smooth",block:"center"});
+}
+
+/* GOLDEN PARTICLES */
+for(let i=0;i<35;i++){
+ const star=document.createElement("div");
+ star.className="particle";
+ star.textContent=Math.random()>.5?"✦":"·";
+ star.style.left=Math.random()*100+"%";
+ star.style.animationDuration=(6+Math.random()*12)+"s";
+ star.style.animationDelay=(-Math.random()*15)+"s";
+ star.style.fontSize=(10+Math.random()*16)+"px";
+ document.body.appendChild(star);
+}
+
+</script>
+</body>
+</html>
